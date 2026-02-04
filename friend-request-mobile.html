@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Friend?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            position: relative;
+            height: 120px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .no-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .yes-btn {
+            background: #48bb78;
+            color: white;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .yes-btn:hover {
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.6);
+        }
+
+        .no-btn {
+            background: #f56565;
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .no-btn:hover {
+            box-shadow: 0 6px 20px rgba(245, 101, 101, 0.6);
+        }
+
+        .message {
+            display: none;
+            font-size: 2em;
+            color: #e53e3e;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 30px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                height: 200px;
+                gap: 20px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .no-btn {
+                padding: 10px 25px;
+                font-size: 0.9em;
+            }
+
+            .message {
+                font-size: 1.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .message {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="question">Will you be my friend? </h1>
+        <div class="button-container" id="buttonContainer">
+            <button class="yes-btn" id="yesBtn">Yes</button>
+            <button class="no-btn" id="noBtn">No</button>
+        </div>
+        <div class="message" id="message">Hoo....❤️❤️❤️❤️ Thank You !! </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const message = document.getElementById('message');
+        const question = document.getElementById('question');
+        const buttonContainer = document.getElementById('buttonContainer');
+
+        // Check if mobile device
+        const isMobile = window.innerWidth <= 768;
+
+        // Handle "No" button movement
+        let noBtnMoved = false;
+        
+        noBtn.addEventListener('mouseenter', function(e) {
+            if (!isMobile) {
+                // Desktop: Move left and right
+                const btnRect = noBtn.getBoundingClientRect();
+                let currentX = parseFloat(noBtn.style.left || 0);
+                const mouseX = e.clientX;
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                let newX = currentX;
+                
+                if (mouseX < btnCenterX) {
+                    newX += 120;
+                } else {
+                    newX -= 120;
+                }
+                
+                const maxX = 160;
+                if (newX > maxX) newX = -maxX;
+                if (newX < -maxX) newX = maxX;
+                
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = '0px';
+            } else {
+                // Mobile: Move up and down
+                const btnRect = noBtn.getBoundingClientRect();
+                let currentY = parseFloat(noBtn.style.top || 0);
+                const mouseY = e.clientY;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+                let newY = currentY;
+                
+                if (mouseY < btnCenterY) {
+                    newY += 80;
+                } else {
+                    newY -= 80;
+                }
+                
+                const maxY = 80;
+                if (newY > maxY) newY = -maxY;
+                if (newY < -maxY) newY = maxY;
+                
+                noBtn.style.top = newY + 'px';
+                noBtn.style.left = '0px';
+            }
+        });
+
+        // For touch devices (mobile)
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            
+            let currentY = parseFloat(noBtn.style.top || 0);
+            let newY = currentY === 0 ? 80 : (currentY > 0 ? -80 : 80);
+            
+            const maxY = 80;
+            if (newY > maxY) newY = -maxY;
+            if (newY < -maxY) newY = maxY;
+            
+            noBtn.style.top = newY + 'px';
+            noBtn.style.left = '0px';
+        });
+
+        // Prevent clicking "No" button
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+
+        // Handle "Yes" button click
+        yesBtn.addEventListener('click', function() {
+            question.classList.add('hidden');
+            buttonContainer.classList.add('hidden');
+            message.classList.add('show');
+        });
+    </script>
+</body>
+</html>
